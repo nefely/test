@@ -5,12 +5,18 @@ https://www.figma.com/design/wgVyfyHzn2sOXIVmjYmYT3/Material-Design-Icons--Commu
 
 тут брав картинки
 https://www.figma.com/design/z1nNjUdNroXFpbgdwbAAF6/iPhone-17-Pro--Community-?node-id=3002-2&t=F1SGkLd2jor9A2bt-0
-
 наче непогані . бібліотек не підключав для іконок бо заборонено в тз
+
+
 
 ще нотатки , було написано не використовувати бібліотеки сторонні , але робота б пішла швидше з tailwind i jquery
 
+
+
+
 там коричневий колір є в макеті . можете розкоментувати , але я вирішив зробити оранджевим під айфон , думаю так воно краще буде конвертити 
+
+
 
 
 паро слів про переклад , і як я в себе вирішим задачу з мультимівністю щоб не плодити купу лендів під кожну мову 
@@ -68,4 +74,10 @@ https://www.figma.com/design/z1nNjUdNroXFpbgdwbAAF6/iPhone-17-Pro--Community-?no
     document.addEventListener("DOMContentLoaded", applyTranslations);
 </script>
 
+
+
 картинки давав svg або webp ( гугл аналітика любить webp та і він класний ну а з svg все зрозуміло - це царь всіх розширень , міняйй картинку як хочеш , вставляй новий код і т д) 
+
+
+
+можна би було доробити меню пошук якийсь і сторінку кабінету , але думаю для тестового цього не потрібно 
