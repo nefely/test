@@ -7,6 +7,7 @@ const PHONE_ERROR = 'El valor introducido tiene un formato incorrecto.'
 const $ = (id) => document.getElementById(id)
 
 // тут відповіді будуть
+// я знаю що не треба його робити глобальним , так краще провіряти
 window.order = {}
 
 
