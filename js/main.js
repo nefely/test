@@ -1,9 +1,3 @@
-// параметри валідації телефону
-const PHONE_CHARS = /^\+?[\d\s()-]+$/
-const PHONE_MIN_DIGITS = 10
-const PHONE_MAX_DIGITS = 15
-const PHONE_ERROR = 'El valor introducido tiene un formato incorrecto.'
-
 const $ = (id) => document.getElementById(id)
 
 // тут відповіді будуть
@@ -38,16 +32,16 @@ document.querySelectorAll('.js-scroll-to-step').forEach((el) => {
 const phone = $('phone')
 
 function isValidPhone(value) {
-  if (!PHONE_CHARS.test(value)) return false
+  if (!/^\+?[\d\s()-]+$/.test(value)) return false
   const digits = value.replace(/\D/g, '').length
-  return digits >= PHONE_MIN_DIGITS && digits <= PHONE_MAX_DIGITS
+  return digits >= 10 && digits <= 15
 }
 
 // Повідомляє браузеру результат перевірки.
 // setCustomValidity('') — поле валідне, з текстом — поле з помилкою
 function validatePhone() {
   const value = phone.value.trim()
-  phone.setCustomValidity(value === '' || isValidPhone(value) ? '' : PHONE_ERROR)
+  phone.setCustomValidity(value === '' || isValidPhone(value) ? '' : 'El valor introducido tiene un formato incorrecto.')
 }
 
 phone.addEventListener('input', validatePhone)
@@ -134,6 +128,9 @@ $('confirm-form').addEventListener('submit', (event) => {
   event.preventDefault()
   const form = event.target
   form.querySelector('button').disabled = true
+
+  // прибираємо лишнє з телефона щоб якось стандартизувати
+  order.phone = order.phone.replace(/\D/g, '')
 
   fetch(form.action, {
     method: 'POST',
